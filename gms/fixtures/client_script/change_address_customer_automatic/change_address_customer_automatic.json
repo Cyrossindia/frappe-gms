@@ -1,0 +1,12 @@
+{
+ "docstatus": 0,
+ "doctype": "Client Script",
+ "dt": "Customer",
+ "enabled": 1,
+ "idx": 0,
+ "module": "GMS",
+ "name": "Change Address-Customer Automatic",
+ "owner": "Administrator",
+ "script": "frappe.ui.form.on(\"Customer\", {\n    refresh: function(frm) {\n        // Trigger sync when form is loaded/refreshed\n        sync_member_fields(frm);\n    },\n    member_id: function(frm) {\n        // Trigger sync when Member link is changed\n        sync_member_fields(frm);\n    }\n});\n\nfunction sync_member_fields(frm) {\n    if (frm.doc.member_id) {\n        frappe.call({\n            method: \"my_app.api.get_member_data\",\n            args: { member_name: frm.doc.member_id },\n            callback: function(r) {\n                if (r.message) {\n                    frm.set_value(\"custom_address_line_1\", r.message.address_line_1);\n                    frm.set_value(\"custom_citytown\", r.message.citytown);\n                    frm.set_value(\"custom_country\", r.message.country);\n                    frm.set_value(\"custom_postal_code\", r.message.postal_code);\n                }\n            }\n        });\n    }\n}\n",
+ "view": "Form"
+}

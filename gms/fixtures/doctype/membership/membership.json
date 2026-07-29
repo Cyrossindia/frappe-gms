@@ -1,0 +1,145 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "MMS/.##1",
+ "custom": 1,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "membership",
+  "member_id",
+  "member_name",
+  "current_package",
+  "package_duration",
+  "package_price",
+  "column_break_dzqv",
+  "place",
+  "start_date",
+  "current_start_date",
+  "end_date",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "membership",
+   "fieldtype": "Section Break",
+   "label": "Membership Information"
+  },
+  {
+   "bold": 1,
+   "fieldname": "member_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Member Id",
+   "options": "Member",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "member_id.member_name",
+   "fetch_if_empty": 1,
+   "fieldname": "member_name",
+   "fieldtype": "Data",
+   "label": "Member Name",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "current_package",
+   "fieldtype": "Data",
+   "label": "Current Package",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "pak.nod",
+   "fieldname": "package_duration",
+   "fieldtype": "Data",
+   "label": "Package Duration",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "pak.pacpri",
+   "fieldname": "package_price",
+   "fieldtype": "Data",
+   "label": "Package Price",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_dzqv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "place",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Center",
+   "options": "Center Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date"
+  },
+  {
+   "fieldname": "current_start_date",
+   "fieldtype": "Date",
+   "label": "Current Start Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End date",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "--Select--\nActive\nInactive",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Payment",
+   "link_fieldname": "membership_id"
+  }
+ ],
+ "module": "GMS",
+ "name": "Membership",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [
+  {
+   "color": "Green",
+   "title": "Active"
+  },
+  {
+   "color": "Red",
+   "title": "Inactive"
+  }
+ ]
+}

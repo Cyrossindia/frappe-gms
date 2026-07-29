@@ -1,0 +1,12 @@
+{
+ "docstatus": 0,
+ "doctype": "Client Script",
+ "dt": "Measurement Analysis",
+ "enabled": 1,
+ "idx": 0,
+ "module": "GMS",
+ "name": "Measurement-Analysis",
+ "owner": "Administrator",
+ "script": "frappe.ui.form.on('Measurement Analysis', {\n    refresh: function(frm) {\n        // Add custom button in the top bar\n        frm.add_custom_button(__('Add Measurement'), function() {\n            // Ensure required fields are filled\n            if (!frm.doc.membership_id || !frm.doc.measurement_day || !frm.doc.weight || !frm.doc.height) {\n                frappe.msgprint(__('Please fill all required fields before adding.'));\n                return;\n            }\n\n            // Add new row in child table\n            let row = frm.add_child('measurement_table');\n            row.membership_id = frm.doc.membership_id;\n            row.name1 = frm.doc.name1;\n            row.measurement_day = frm.doc.measurement_day;\n            row.weight = frm.doc.weight;\n            row.height = frm.doc.height;\n            row.hip = frm.doc.hip;\n            row.waist = frm.doc.waist;\n            row.chest_expanded = frm.doc.chest_expanded;\n            row.chest_unexpanded = frm.doc.chest_unexpanded;\n\n            // Refresh child table field\n            frm.refresh_field('measurement_table');\n\n            // Reset the fields\n            frm.set_value('membership_id', '');\n            frm.set_value('name1', '');\n            frm.set_value('measurement_day', '');\n            frm.set_value('weight', '');\n            frm.set_value('height', '');\n            frm.set_value('hip', '');\n            frm.set_value('waist', '');\n            frm.set_value('chest_expanded', '');\n            frm.set_value('chest_unexpanded', '');\n\n            // Save immediately\n            frm.save();\n        }, __(\"Actions\"));   // \ud83d\udc48 This puts the button inside \"Actions\"\n    }\n});\n",
+ "view": "Form"
+}

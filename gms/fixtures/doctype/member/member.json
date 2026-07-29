@@ -1,0 +1,187 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "MEM-.YYYY.-.#####",
+ "custom": 1,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "details",
+  "personal",
+  "lead_reference",
+  "email",
+  "dob",
+  "age",
+  "citytown",
+  "state",
+  "imagr",
+  "status",
+  "column_break_socg",
+  "member_name",
+  "phone",
+  "gender",
+  "address_line_1",
+  "postal_code",
+  "country",
+  "attendance_device_id"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "details",
+   "fieldtype": "Tab Break",
+   "label": "Details"
+  },
+  {
+   "bold": 1,
+   "fieldname": "personal",
+   "fieldtype": "Section Break",
+   "label": "Personal Information"
+  },
+  {
+   "fetch_if_empty": 1,
+   "fieldname": "lead_reference",
+   "fieldtype": "Link",
+   "label": "Lead Id",
+   "options": "Lead-"
+  },
+  {
+   "bold": 1,
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email Address"
+  },
+  {
+   "fieldname": "dob",
+   "fieldtype": "Date",
+   "label": "Date of Birth"
+  },
+  {
+   "fetch_from": "lead_reference.age",
+   "fetch_if_empty": 1,
+   "fieldname": "age",
+   "fieldtype": "Data",
+   "label": "Age"
+  },
+  {
+   "bold": 1,
+   "fieldname": "citytown",
+   "fieldtype": "Data",
+   "label": "City/Town"
+  },
+  {
+   "bold": 1,
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "State",
+   "options": "Odisha"
+  },
+  {
+   "fieldname": "imagr",
+   "fieldtype": "Attach Image",
+   "label": "Image"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_socg",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fetch_from": "lead_reference.full_name",
+   "fetch_if_empty": 1,
+   "fieldname": "member_name",
+   "fieldtype": "Data",
+   "label": "Full Name"
+  },
+  {
+   "bold": 1,
+   "fetch_from": "lead_reference.mobile_num",
+   "fetch_if_empty": 1,
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone Number"
+  },
+  {
+   "bold": 1,
+   "fetch_from": "lead_reference.gender",
+   "fieldname": "gender",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Gender"
+  },
+  {
+   "bold": 1,
+   "fieldname": "address_line_1",
+   "fieldtype": "Data",
+   "label": "Address Line 1"
+  },
+  {
+   "fieldname": "postal_code",
+   "fieldtype": "Data",
+   "label": "Postal Code"
+  },
+  {
+   "bold": 1,
+   "fieldname": "country",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Country",
+   "options": "India"
+  },
+  {
+   "fieldname": "attendance_device_id",
+   "fieldtype": "Data",
+   "label": "Attendance Device ID",
+   "no_copy": 1,
+   "unique": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "image_field": "imagr",
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Membership",
+   "link_fieldname": "member_id"
+  },
+  {
+   "link_doctype": "Measurement Analysis",
+   "link_fieldname": "membership_id"
+  },
+  {
+   "link_doctype": "Customer",
+   "link_fieldname": "custom_member_id"
+  }
+ ],
+ "module": "GMS",
+ "name": "Member",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "member_name"
+}

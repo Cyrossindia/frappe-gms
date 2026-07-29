@@ -1,0 +1,11 @@
+[
+  {
+    "doctype": "Workspace",
+    "name": "GMS",
+    "title": "GMS",
+    "icon": "fa fa-dumbbell",
+    "label": "GMS",
+    "public": 1,
+    "module": "GMS"
+  }
+]

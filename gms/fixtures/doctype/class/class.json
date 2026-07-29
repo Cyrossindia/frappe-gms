@@ -1,0 +1,129 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "Class/.###",
+ "custom": 1,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "class_section",
+  "member_id",
+  "trainer_id",
+  "class_name",
+  "start_date",
+  "end_date",
+  "column_break_mdqp",
+  "mem_name",
+  "train_name",
+  "time_duration",
+  "no_of_days"
+ ],
+ "fields": [
+  {
+   "fieldname": "class_section",
+   "fieldtype": "Section Break",
+   "label": "Class"
+  },
+  {
+   "bold": 1,
+   "fieldname": "member_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Member Id",
+   "options": "Member",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "trainer_id",
+   "fieldtype": "Link",
+   "label": "Trainer Id",
+   "options": "Trainer",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fetch_from": "trainer_id.special_work",
+   "fieldname": "class_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Class Name",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "end_date",
+   "fieldtype": "Data",
+   "label": "End Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_mdqp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fetch_from": "member_id.fname",
+   "fieldname": "mem_name",
+   "fieldtype": "Data",
+   "label": "Member Name",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fetch_from": "trainer_id.trainer_name",
+   "fieldname": "train_name",
+   "fieldtype": "Data",
+   "label": "Trainer Name",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "time_duration",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Time Duration",
+   "options": "--Select--\n0-1 hour\n1-2 hour\n2-3 hour",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "no_of_days",
+   "fieldtype": "Data",
+   "label": "No of Days",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "module": "GMS",
+ "name": "Class",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,12 @@
+{
+ "docstatus": 0,
+ "doctype": "Client Script",
+ "dt": "Membership",
+ "enabled": 1,
+ "idx": 0,
+ "module": "GMS",
+ "name": "membership end date",
+ "owner": "Administrator",
+ "script": "frappe.ui.form.on('Membership', {\r\n    start_date: function (frm) {\r\n        frm.trigger('calculate_end_date');\r\n    },\r\n    package_duration: function (frm) {\r\n        frm.trigger('calculate_end_date');\r\n    },\r\n\r\n    calculate_end_date: function (frm) {\r\n        if (frm.doc.start_date && frm.doc.package_duration) {\r\n            let start = frappe.datetime.str_to_obj(frm.doc.start_date);\r\n            let end = frappe.datetime.add_days(start, parseInt(frm.doc.package_duration));\r\n            frm.set_value('end_date', frappe.datetime.obj_to_str(end));\r\n        }\r\n    }\r\n});\r\n",
+ "view": "Form"
+}

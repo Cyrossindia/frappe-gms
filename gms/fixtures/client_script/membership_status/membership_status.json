@@ -1,0 +1,12 @@
+{
+ "docstatus": 0,
+ "doctype": "Client Script",
+ "dt": "Membership",
+ "enabled": 1,
+ "idx": 0,
+ "module": "GMS",
+ "name": "Membership-Status",
+ "owner": "Administrator",
+ "script": "frappe.ui.form.on(\"Membership\", {\n    start_date(frm) {\n        update_status(frm);\n    },\n    end_date(frm) {\n        update_status(frm);\n    },\n    refresh(frm) {\n        update_status(frm);\n    }\n});\n\nfunction update_status(frm) {\n    if (frm.doc.start_date && frm.doc.end_date) {\n        const today = frappe.datetime.get_today();\n\n        if (frm.doc.start_date <= today && today <= frm.doc.end_date) {\n            frm.set_value(\"status\", \"Active\");\n        } else {\n            frm.set_value(\"status\", \"Inactive\");\n        }\n    }\n}\n",
+ "view": "Form"
+}

@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "DP-.#####",
+ "custom": 1,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "membership_id",
+  "name1",
+  "measurement_day",
+  "column_break_zfob",
+  "weight",
+  "height",
+  "column_break_kslc",
+  "hip",
+  "waist",
+  "column_break_rpzk",
+  "chest_expanded",
+  "chest_unexpanded"
+ ],
+ "fields": [
+  {
+   "fieldname": "membership_id",
+   "fieldtype": "Link",
+   "label": "Membership Id",
+   "options": "Membership"
+  },
+  {
+   "fetch_from": "membership_id.member_name",
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name"
+  },
+  {
+   "fieldname": "measurement_day",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Measurement Day"
+  },
+  {
+   "fieldname": "column_break_zfob",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "weight",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Weight"
+  },
+  {
+   "fieldname": "height",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Height"
+  },
+  {
+   "fieldname": "column_break_kslc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hip",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Hip"
+  },
+  {
+   "fieldname": "waist",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Waist"
+  },
+  {
+   "fieldname": "column_break_rpzk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "chest_expanded",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Chest Expanded"
+  },
+  {
+   "fieldname": "chest_unexpanded",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Chest Unexpanded"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "module": "GMS",
+ "name": "Measurement Analysis",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

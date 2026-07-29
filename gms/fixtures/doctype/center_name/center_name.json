@@ -1,0 +1,104 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:{center}/{###}",
+ "custom": 1,
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "place",
+  "center",
+  "street",
+  "country",
+  "column_break_szpx",
+  "city",
+  "state",
+  "pin"
+ ],
+ "fields": [
+  {
+   "fieldname": "place",
+   "fieldtype": "Section Break",
+   "label": "Center"
+  },
+  {
+   "bold": 1,
+   "fieldname": "center",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Center Name",
+   "options": "Jaydev vihar\nkhandagiri\npatia\nBaramunda\nDamana",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "street",
+   "fieldtype": "Data",
+   "label": "Street",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "country",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Country",
+   "options": "India",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_szpx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "city",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "City",
+   "options": "Bhubaneswar\nCuttack\nBerhampur\nSambalpur\nPuri",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "State",
+   "options": "Odisha",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "fieldname": "pin",
+   "fieldtype": "Data",
+   "label": "Pincode",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "module": "GMS",
+ "name": "Center Name",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

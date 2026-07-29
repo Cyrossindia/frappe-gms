@@ -1,0 +1,22 @@
+{
+ "content_type": "HTML",
+ "docstatus": 0,
+ "doctype": "Web Page",
+ "dynamic_route": 0,
+ "dynamic_template": 0,
+ "enable_comments": 0,
+ "full_width": 1,
+ "idx": 0,
+ "insert_style": 0,
+ "main_section_html": "<style>\n  /* Full height for body */\n  body, html {\n    height: 100%;\n    margin: 0;\n  }\n\n  /* Center wrapper */\n  .center-wrapper {\n    display: flex;\n    justify-content: center;   /* horizontal center */\n    align-items: center;       /* vertical center */\n    height: 100vh;             /* full viewport height */\n    background-color: #f8f9fa; /* optional light background */\n  }\n\n  /* Message box styling */\n  .thankyou-box {\n    text-align: center;\n    padding: 30px;\n    background: #fff;\n    border-radius: 8px;\n    box-shadow: 0 4px 12px rgba(0,0,0,0.1);\n    font-family: Arial, sans-serif;\n  }\n\n  .thankyou-box h1 {\n    color: green;\n    margin-bottom: 15px;\n  }\n\n  .thankyou-box p {\n    font-size: 16px;\n    color: #333;\n  }\n  /* Hide top navigation bar */\n.navbar, .navbar-header {\n    display: none !important;\n}\n\n/* Hide footer email subscription */\n.footer, .web-footer, .email-subscription {\n    display: none !important;\n}\n\n</style>\n\n<div class=\"center-wrapper\">\n  <div class=\"thankyou-box\">\n    <h2>\u2705 Submitted</h2>\n    <p>Thank you for filling the form. Your Lead has been created.</p>\n  </div>\n</div>\n",
+ "module": "GMS",
+ "name": "thank-you",
+ "owner": "Administrator",
+ "page_blocks": [],
+ "published": 1,
+ "route": "thank-you",
+ "show_sidebar": 0,
+ "show_title": 0,
+ "text_align": "Left",
+ "title": "Thank You"
+}

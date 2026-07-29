@@ -1,0 +1,12 @@
+{
+ "docstatus": 0,
+ "doctype": "Web Template",
+ "fields": [],
+ "idx": 0,
+ "module": "GMS",
+ "name": "Gym Package Card",
+ "owner": "Administrator",
+ "standard": 0,
+ "template": "<div class=\"package-card\">\n  <h3>{{ doc.package_name }}</h3>\n  <p>Duration: {{ doc.number_of_days }} days</p>\n  <p>Price: \u20b9{{ doc.package_price }}</p>\n  <p>Type: {{ doc.package_type }}</p>\n\n  {% if frappe.session.user == \"Guest\" %}\n    <a href=\"/signup?plan={{ doc.name }}\" class=\"btn btn-primary\">Sign Up</a>\n  {% else %}\n    <a href=\"/checkout?plan={{ doc.name }}\" class=\"btn btn-success\">Choose Plan</a>\n  {% endif %}\n</div>\n",
+ "type": "Component"
+}

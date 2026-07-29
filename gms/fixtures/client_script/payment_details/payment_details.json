@@ -1,0 +1,12 @@
+{
+ "docstatus": 0,
+ "doctype": "Client Script",
+ "dt": "Payment",
+ "enabled": 1,
+ "idx": 0,
+ "module": "GMS",
+ "name": "Payment Details",
+ "owner": "Administrator",
+ "script": "frappe.ui.form.on('Payment', {\n    refresh: function(frm) {\n        frm.set_query(\"package\", function() {\n            if (frm.doc.payment_type) {\n                return {\n                    filters: {\n                        package_type: frm.doc.payment_type   // assuming package doctype has a field package_type = Starter / Renewal\n                    }\n                };\n            }\n        });\n    },\n\n    payment_type: function(frm) {\n        // Reset package when payment type changes\n        frm.set_value(\"package\", \"\");\n        frm.reload_doc();\n    }\n});\n",
+ "view": "Form"
+}

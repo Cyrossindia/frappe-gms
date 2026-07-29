@@ -1,0 +1,12 @@
+{
+ "docstatus": 0,
+ "doctype": "Client Script",
+ "dt": "Lead-",
+ "enabled": 1,
+ "idx": 0,
+ "module": "GMS",
+ "name": "Disable the create Actions",
+ "owner": "Administrator",
+ "script": "frappe.ui.form.on('Lead-', {\n\trefresh: function(frm) {\n\t\t       if (frm.doc.status === \"Converted\") {\n           \n            frm.page.remove_menu_item(\"Create Member\");\n\n         \n        }\n\t}\n});",
+ "view": "Form"
+}

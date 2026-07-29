@@ -1,0 +1,12 @@
+{
+ "docstatus": 0,
+ "doctype": "Client Script",
+ "dt": "Trainer",
+ "enabled": 1,
+ "idx": 0,
+ "module": "GMS",
+ "name": "Trainer",
+ "owner": "Administrator",
+ "script": "frappe.ui.form.on('Trainer', {\n    onload: function(frm) {\n        frm.set_query('employee_id', function() {\n            return {\n                filters: {\n                    'custom_is_trainer': 1   // Fieldname for \"Is Trainer\" checkbox in Employee DocType\n                }\n            };\n        });\n    }\n});\n",
+ "view": "Form"
+}

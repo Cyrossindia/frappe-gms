@@ -1,0 +1,157 @@
+#####################################################################################################################################################################################
+
+
+#Member Status As Per Renewal date And Package Details Fetch From Membership to Member....
+
+import re
+import frappe
+from frappe.utils import getdate, today
+from datetime import timedelta
+
+def extract_days(value):
+    if not value:
+        return 0
+    m = re.search(r"\d+", str(value))
+    return int(m.group()) if m else 0
+
+@frappe.whitelist()
+def update_membership_package(membership_id, package, amount, no_of_days):
+    if not membership_id:
+        frappe.throw("membership_id is required")
+
+    membership = frappe.get_doc("Membership", membership_id)
+    days = extract_days(no_of_days)
+
+    membership.current_package = package
+    membership.package_price = amount
+    membership.package_duration = days
+    membership.save(ignore_permissions=True)
+    frappe.db.commit()
+
+    frappe.publish_realtime(
+        "doc_update",
+        {"doctype": "Membership", "name": membership.name},
+        after_commit=True
+    )
+
+    return {"status": "ok", "message": "Membership package updated"}
+
+@frappe.whitelist()
+def update_membership_dates(membership_id, renewal_date, no_of_days):
+    if not membership_id:
+        frappe.throw("membership_id is required")
+
+    membership = frappe.get_doc("Membership", membership_id)
+    days = extract_days(no_of_days)
+
+    # Step 1: Set current_start_date = renewal_date
+    if renewal_date:
+        membership.current_start_date = getdate(renewal_date)
+
+    # Step 2: Set start_date = current_start_date
+    if membership.current_start_date:
+        membership.start_date = membership.current_start_date
+
+    # Step 3: Calculate end_date = start_date + days
+    if membership.start_date and days > 0:
+        membership.end_date = membership.start_date + timedelta(days=days)
+    else:
+        membership.end_date = None
+
+    # Step 4: Calculate status based on current_start_date and end_date
+    today_date = getdate(today())
+    if membership.current_start_date and membership.end_date:
+        if membership.current_start_date <= today_date <= membership.end_date:
+            membership.status = "Active"
+        else:
+            membership.status = "Inactive"
+    else:
+        membership.status = "Inactive"
+
+    membership.save(ignore_permissions=True)
+    frappe.db.commit()
+
+    frappe.publish_realtime(
+        "doc_update",
+        {"doctype": "Membership", "name": membership.name},
+        after_commit=True
+    )
+
+    return {
+        "status": "ok",
+        "membership": membership.name,
+        "current_start_date": membership.current_start_date,
+        "start_date": membership.start_date,
+        "end_date": membership.end_date,
+        "membership_status": membership.status,
+    }
+
+@frappe.whitelist()
+def force_update_membership(membership_id, package, amount, no_of_days, renewal_date):
+    update_membership_package(membership_id, package, amount, no_of_days)
+    return update_membership_dates(membership_id, renewal_date, no_of_days)
+
+
+
+
+import frappe
+
+@frappe.whitelist()
+def get_member_data(member_name):
+    member = frappe.get_doc("Member", member_name)
+    return {
+        "address_line_1": member.address_line_1,
+        "citytown": member.citytown,
+        "country": member.country,
+        "postal_code": member.postal_code
+    }
+
+
+
+
+
+
+################################################################################################
+#For automatic login and create lead in doctype....
+import frappe
+from frappe import _
+
+@frappe.whitelist(allow_guest=True)
+def create_lead(full_name, gender, age, mobile_num, plan, source="Google", status="Lead"):
+    doc = frappe.get_doc({
+        "do
+        "full_name": full_name,
+        "gender": gender,
+        "age": age,
+        "mobile_num": mobile_num,
+        "plan": plan,
+        "source": source,
+        "status": status
+    })
+    doc.insert(ignore_permissions=True)
+    frappe.db.commit()
+    return {"success": True, "message": _("Lead created successfully")}
+
+
+
+
+
+##################################################################################################################
+
+import frappe
+from frappe.utils import nowdate
+
+@frappe.whitelist()
+def progress_student_group(group_name):
+    today = nowdate()
+
+    g = frappe.get_doc("Student Group", group_name)
+    term = frappe.get_doc("Academic Term", g.academic_term)
+    year = frappe.get_doc("Academic Year", g.academic_year)
+
+    # --- Term progression ---
+    if today > term.term_end_date:
+        next_term = frappe.db.get_value("Academic Term",
+                                        {"academic_year": g.academic_year,
+                                         "term_start_date": [">", term.term_end_date]},
+                            

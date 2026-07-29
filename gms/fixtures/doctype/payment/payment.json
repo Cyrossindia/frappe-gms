@@ -1,0 +1,104 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "custom": 1,
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "membership_id",
+  "payment_type",
+  "package",
+  "amount",
+  "no_of_days",
+  "column_break_ljao",
+  "payment_date",
+  "payment_mode",
+  "renewal_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "membership_id",
+   "fieldtype": "Link",
+   "label": "Membership Id",
+   "options": "Membership"
+  },
+  {
+   "fieldname": "payment_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Payment Type",
+   "options": "Starter\nRenewal"
+  },
+  {
+   "fieldname": "package",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Package",
+   "options": "Package Name"
+  },
+  {
+   "fetch_from": "package.pacpri",
+   "fetch_if_empty": 1,
+   "fieldname": "amount",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Amount"
+  },
+  {
+   "fetch_from": "package.nod",
+   "fieldname": "no_of_days",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "No Of Days"
+  },
+  {
+   "fieldname": "column_break_ljao",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Payment Date"
+  },
+  {
+   "bold": 1,
+   "fieldname": "payment_mode",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Payment Mode",
+   "options": "Cash\nCheque\nPaytm\nBank transfer\nUPI\nCard"
+  },
+  {
+   "fieldname": "renewal_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Renewal Date"
+  }
+ ],
+ "grid_page_length": 200,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "module": "GMS",
+ "name": "Payment",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
