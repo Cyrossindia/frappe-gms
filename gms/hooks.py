@@ -265,7 +265,7 @@ app_description = "A custom app for frappe"
 app_email = "admin@gmail.com"
 app_license = "mit"
 
-after_install = "gms.install.after_install"
+
 
 
 
