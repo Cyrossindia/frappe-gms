@@ -1,6 +1,9 @@
 import frappe
 
-def after_install(app_name=None):
+def after_install():
     """Run after app is installed"""
-    frappe.log_error("GMS module installed successfully")
-    frappe.db.commit()
+    try:
+        frappe.log_error("GMS module installed successfully")
+        frappe.db.commit()
+    except:
+        pass
