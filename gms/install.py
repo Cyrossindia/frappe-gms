@@ -1,6 +1,6 @@
 import frappe
 
-def after_install():
+def after_install(app_name=None):
     """Sync fixtures after app install"""
     try:
         from frappe.modules import sync_fixtures
