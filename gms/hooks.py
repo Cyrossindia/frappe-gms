@@ -265,20 +265,6 @@ app_description = "A custom app for frappe"
 app_email = "admin@gmail.com"
 app_license = "mit"
 
-
-
-
-
-scheduler_events = {
-    "daily": [
-        "gms.tasks.send_birthday_wishes",
-        "gms.tasks.send_expiry_reminders"
-    ]
-}
-
-
-#############################################################################################################################################
-
 fixtures = [
     {"dt": "DocType", "filters": [["module", "=", "GMS"]]},
     {"dt": "Custom Field", "filters": [["module", "=", "GMS"]]},
@@ -288,5 +274,12 @@ fixtures = [
     {"dt": "Web Template", "filters": [["module", "=", "GMS"]]},
     {"dt": "Workspace", "filters": [["name", "=", "GMS"]]},
 ]
+
+scheduler_events = {
+    "daily": [
+        "gms.tasks.birthday",
+        "gms.tasks.expiry"
+    ]
+}
 
 after_app_install = "gms.install.after_install"
