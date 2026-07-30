@@ -16,7 +16,4 @@ fixtures = [
 ]
 
 
-after_app_install = "gms.install.after_install"
 
-app_include_js = "assets/gms/js/gms.bundle.js"
-app_include_css = "assets/gms/css/gms.bundle.css"
