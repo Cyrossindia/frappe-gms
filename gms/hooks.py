@@ -272,7 +272,7 @@ app_license = "mit"
 scheduler_events = {
     "daily": [
         "gms.tasks.send_birthday_wishes",
-        "gms.tasks.send_membership_expiry_reminders"
+        "gms.tasks.send_expiry_reminders"
     ]
 }
 
