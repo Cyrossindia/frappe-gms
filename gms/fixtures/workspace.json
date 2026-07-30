@@ -6,6 +6,7 @@
     "icon": "fa fa-dumbbell",
     "label": "GMS",
     "public": 1,
-    "module": "GMS"
+    "module": "GMS",
+    "content": "[]"
   }
 ]
