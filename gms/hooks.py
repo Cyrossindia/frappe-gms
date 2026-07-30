@@ -15,11 +15,6 @@ fixtures = [
     {"dt": "Workspace", "filters": [["name", "=", "GMS"]]},
 ]
 
-scheduler_events = {
-    "cron": {
-        "0 0 * * *": ["gms.events.on_daily"]
-    }
-}
 
 after_app_install = "gms.install.after_install"
 
