@@ -289,3 +289,4 @@ fixtures = [
     {"dt": "Workspace", "filters": [["name", "=", "GMS"]]},
 ]
 
+after_app_install = "gms.install.after_install"
