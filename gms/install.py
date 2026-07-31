@@ -1,6 +1,6 @@
 import frappe
 
-def after_install():
+def after_install(app_name=None):
     """Create workspace after app install"""
     try:
         # Create workspace
