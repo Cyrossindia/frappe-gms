@@ -16,4 +16,4 @@ fixtures = [
 ]
 
 
-
+after_app_install = "gms.install.after_install"
