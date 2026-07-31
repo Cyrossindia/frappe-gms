@@ -7,6 +7,7 @@
     "label": "GMS",
     "public": 1,
     "module": "GMS",
+    "type": "Workspace",
     "content": "[]"
   }
 ]
